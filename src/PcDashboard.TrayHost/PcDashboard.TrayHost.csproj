@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>PcDashboard.TrayHost</AssemblyName><RootNamespace>PcDashboard.TrayHost</RootNamespace>
+    <Version>0.6.1</Version><Product>PC Dashboard</Product><Description>Optional lightweight per-user tray collector</Description>
+    <ApplicationManifest>../PcDashboard.App/app.manifest</ApplicationManifest>
+    <ApplicationIcon>../PcDashboard.App/Assets/dashboard.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../PcDashboard.Core/PcDashboard.Core.csproj" /><ProjectReference Include="../PcDashboard.Infrastructure/PcDashboard.Infrastructure.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../PcDashboard.App/Assets/dashboard.ico" LogicalName="PcDashboard.Icon" /></ItemGroup>
+</Project>

@@ -1,0 +1,72 @@
+.tools/
+**/bin/
+**/obj/
+artifacts/
+.vs/
+*.user
+local-data/
+# Personal settings, local validation evidence and internal development history.
+HANDOFF.txt
+docs/internal/
+docs/*.json
+docs/*benchmark*.txt
+# Only reviewed public documentation belongs in a new public repository.
+docs/*
+!docs/DEPENDENCIES.md
+!docs/RELEASE.md
+!docs/SAFETY.md
+!docs/BROWSER-COOKIE-CONTROLS.md
+!docs/licenses/
+!docs/licenses/**
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.pfx
+*.p12
+*.key
+.env
+.env.*
+!.env.example
+.idea/
+TestResults/
+# Private planning documents and assistant/editor state, wherever copied.
+[Hh][Aa][Nn][Dd][Oo][Ff][Ff]*.md
+[Hh][Aa][Nn][Dd][Oo][Ff][Ff]*.txt
+FEATURE-MATRIX*
+feature-matrix*
+FEATURE-MAP*
+feature-map*
+*feature-inventory*
+*FEATURE-INVENTORY*
+DESKTOP-MAINTENANCE-DASHBOARD-SPEC*
+desktop-maintenance-dashboard-spec*
+AGENTS.md
+CLAUDE.md
+.codex/
+.agents/
+.vscode/
+.aws/
+.ssh/
+reports/
+screenshots/
+startup-backups/
+# Local preferences, inventories, exported evidence and generated manifests.
+*.json
+*.jsonl
+*.ndjson
+/release-manifest.json
+*.pdb
+*.dmp
+*.etl
+*.bak
+*.backup
+*.pem
+*.zip
+*.7z
+id_rsa
+id_ed25519
+# The reviewed SDK selection and dependency locks are build inputs.
+!/global.json
+# Keep exact NuGet dependency locks in source control.
+!**/packages.lock.json

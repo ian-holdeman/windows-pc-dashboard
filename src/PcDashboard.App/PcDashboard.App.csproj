@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>PC Dashboard</AssemblyName><RootNamespace>PcDashboard.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/dashboard.ico</ApplicationIcon>
+    <Version>0.6.1</Version><Product>PC Dashboard</Product><Description>Local Windows activity and deliberate maintenance</Description>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../PcDashboard.Core/PcDashboard.Core.csproj" /><ProjectReference Include="../PcDashboard.Infrastructure/PcDashboard.Infrastructure.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Assets/dashboard.ico" LogicalName="PcDashboard.Icon" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../PcDashboard.TrayHost/PcDashboard.TrayHost.csproj" ReferenceOutputAssembly="false" /></ItemGroup>
+  <Target Name="CopyTrayHost" AfterTargets="Build">
+    <MSBuild Projects="../PcDashboard.TrayHost/PcDashboard.TrayHost.csproj" Targets="GetTargetPath" Properties="Configuration=$(Configuration);TargetFramework=$(TargetFramework)" BuildInParallel="false">
+      <Output TaskParameter="TargetOutputs" ItemName="TrayHostTarget" />
+    </MSBuild>
+    <ItemGroup>
+      <TrayHostFiles Include="@(TrayHostTarget)" />
+      <TrayHostFiles Include="@(TrayHostTarget->'%(RootDir)%(Directory)PcDashboard.TrayHost.exe')" />
+      <TrayHostFiles Include="@(TrayHostTarget->'%(RootDir)%(Directory)PcDashboard.TrayHost.deps.json')" />
+      <TrayHostFiles Include="@(TrayHostTarget->'%(RootDir)%(Directory)PcDashboard.TrayHost.runtimeconfig.json')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(TrayHostFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
