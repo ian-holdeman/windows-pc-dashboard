@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup><ProjectReference Include="../PcDashboard.Core/PcDashboard.Core.csproj" /></ItemGroup>
   <ItemGroup><EmbeddedResource Include="AppxProcessProbe.cs" /></ItemGroup>
-  <ItemGroup><PackageReference Include="YamlDotNet" Version="[18.1.0]" /></ItemGroup>
+  <ItemGroup><PackageReference Include="YamlDotNet" Version="[18.1.2]" /></ItemGroup>
 </Project>
